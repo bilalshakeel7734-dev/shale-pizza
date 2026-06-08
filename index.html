@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pizza Hero Section</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <!-- FONT -->
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+   *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  overflow-x:hidden;
+}
+
+/* HERO SECTION */
+
+.hero{
+
+  min-height:100vh;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.70), rgba(0,0,0,0.70)),
+  url("https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070&auto=format&fit=crop");
+
+  background-size:cover;
+  background-position:center center;
+
+  color:white;
+  position:relative;
+}
+
+/* NAVBAR */
+
+.navbar{
+
+  width:100%;
+  height:75px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+ 
+
+  padding:3px 30px;
+
+  background:black;
+}
+
+.logo{
+  font-size:30px;
+  font-weight:800;
+  color:#ff4d00;
+}
+.logo:hover{
+   background: rgba(0, 0,0, 0.5);
+}
+
+.logo span{
+  color:#ff9100;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+.nav-links li{
+  display:flex;
+  align-items:center;
+}
+
+.nav-links a{
+
+  display:flex;
+  align-items:center;
+
+ 
+
+  text-decoration:none;
+  color:white;
+
+  font-size:13px;
+  font-weight:500;
+
+  padding:0;
+
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:#ff6b00;
+}
+
+/* ORDER BUTTON */
+
+
+    .orde-btn{
+      background:linear-gradient(45deg,#ff7b00,#ff3c00);
+      border:none;
+      color:white;
+      padding:14px 34px;
+      border-radius:40px;
+      font-weight:600;
+      transition:0.4s;
+      text-decoration: none;
+
+    }
+
+    .orde-btn:hover{
+      transform:translateY(-4px);
+      box-shadow:0 10px 20px rgba(255,107,0,0.4);
+    }
+.nav-links li{
+  position:relative;
+}
+
+.dropdown-menu{
+
+  position:absolute;
+
+  top:35px;
+  left:0;
+
+  background:#111;
+
+  min-width:220px;
+
+  border-radius:12px;
+
+  padding:10px 0;
+
+  display:none;
+
+  list-style:none;
+
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+
+  z-index:999;
+}
+
+.dropdown-menu li{
+  width:100%;
+}
+
+.dropdown-menu a{
+
+  display:block;
+
+  padding:12px 18px;
+
+  color:white;
+
+  text-decoration:none;
+
+  font-size:14px;
+
+  transition:0.3s;
+}
+
+.dropdown-menu a:hover{
+
+  background:#ff5a00;
+
+  color:white;
+}
+
+/* SHOW DROPDOWN */
+
+.dropdown:hover .dropdown-menu{
+  display:block;
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  
+
+  padding:20px;
+  position:relative;
+}
+
+/* TOP BADGE */
+
+.top-badge{
+
+  border:2px solid #ff7b00;
+
+  color:#ff9100;
+
+  padding:10px 15px;
+
+  border-radius:40px;
+
+  margin-bottom:20px;
+
+  font-size:18px;
+}
+
+/* DISCOUNT CARD */
+
+/* DISCOUNT CARD */
+
+.discount-card{
+
+  position:absolute;
+
+  right:20%;
+  top:120px;
+
+  width:135px;
+  height:140px;
+
+  top:80px;
+
+  transform:rotate(7deg);
+
+  background:linear-gradient(180deg,#ff3c00,#ff6b00);
+
+  border-radius:20px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+    transition:0.4s ease;
+
+  box-shadow:0 15px 35px rgba(0,0,0,0.35);
+}
+.discount-card:hover{
+     transform:rotate(0deg) scale(1.05);
+
+  box-shadow:0 20px 40px rgba(0,0,0,0.45);
+}
+
+/* 50% */
+
+.discount-card h4{
+
+  font-size:30px;
+  font-weight:300;
+
+  line-height:1;
+
+  margin-bottom:12px;
+
+  color:white;
+}
+
+/* OFF */
+
+.discount-card .off{
+
+  font-size:22px;
+  font-weight:500;
+
+  margin-bottom:8px;
+
+  color:white;
+
+  letter-spacing:1px;
+}
+
+/* FIRST ORDER */
+
+.discount-card .small-text{
+
+  font-size:16px;
+  font-weight:400;
+
+  color:white;
+}
+/* HEADING */
+
+.hero-content h1{
+
+  font-size:80px;
+  line-height:1.15;
+  
+}
+
+.white{
+  color:white;
+}
+
+.orange{
+  color:#ff5a00;
+}
+
+.red{
+  color:#ff2d2d;
+}
+
+/* PARAGRAPH */
+
+.hero-content p{
+
+  max-width:800px;
+
+  margin-top:20px;
+
+  font-size:20px;
+  line-height:1.6;
+
+  color:#e0e0e0;
+}
+
+/* BUTTONS */
+
+.hero-buttons{
+
+  display:flex;
+  gap:20px;
+
+  margin-top:35px;
+}
+
+.btn{
+
+     
+      background:linear-gradient(45deg,#ff7b00,#ff3c00);
+      border:none;
+      color:white;
+      padding:14px 34px;
+      border-radius:40px;
+      font-weight:600;
+      transition:0.4s;
+      text-decoration: none;
+
+}
+   .btn:hover{
+      transform:translateY(-4px);
+      box-shadow:0 10px 20px rgba(255,107,0,0.4);
+    }
+
+
+
+
+.secondary-btn{
+
+  border:2px solid white;
+  color:white;
+
+  background:rgba(255,255,255,0.1);
+
+  backdrop-filter:blur(5px);
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+  background-color: white;
+  color: black;
+}
+   .weekend-section{
+      padding: 80px 20px;
+      text-align: center;
+      background: linear-gradient(to right,#f5efe3,#f7f1e7);
+    }
+
+    .offer-badge{
+      display: inline-block;
+      background: linear-gradient(to right,#FF3B30,#FF4D4D);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .offer-badge i{
+      margin-right: 8px;
+    }
+
+    .weekend-title{
+      font-size: 64px;
+      font-weight: 800;
+      color: #2b0d05;
+      margin-bottom: 15px;
+    }
+
+    .weekend-text{
+      font-size: 24px;
+      color: #4b5563;
+      font-weight: 400;
+    }
+    /* Badge */
+.offer-badge{
+  padding: 10px 22px;
+  font-size: 15px;
+}
+
+/* Heading */
+.weekend-title{
+  font-size: 48px;
+}
+
+/* Paragraph */
+.weekend-text{
+  font-size: 18px;
+}
+
+/* Section spacing */
+.weekend-section{
+  padding: 60px 20px;
+}
+
+    /* Responsive */
+    @media(max-width:768px){
+
+      .weekend-title{
+        font-size: 25px;
+      }
+
+      .weekend-text{
+        font-size: 18px;
+      }
+
+      .offer-badge{
+        font-size: 15px;
+        padding: 10px 22px;
+      }
+    }
+
+
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+  .hero-content h1{
+    font-size:58px;
+  }
+
+  .discount-card{
+    right:10%;
+  }
+}
+
+@media(max-width:992px){
+
+  .nav-links{
+    display:none;
+  }
+
+  .hero-content h1{
+    font-size:48px;
+  }
+
+  .hero-content p{
+    font-size:18px;
+  }
+
+  .discount-card{
+    display:none;
+  }
+}
+
+@media(max-width:600px){
+
+  .navbar{
+    padding:0 15px;
+  }
+
+  .logo{
+    font-size:24px;
+  }
+
+  .order-btn{
+    padding:10px 20px;
+    font-size:14px;
+  }
+
+  .hero-content h1{
+    font-size:36px;
+  
+  }
+
+  .top-badge{
+    font-size:14px;
+    padding:8px 18px;
+  }
+
+  .hero-content p{
+    font-size:15px;
+  }
+
+  .hero-buttons{
+    flex-direction:column;
+  }
+
+  .btn{
+    font-size:16px;
+    padding:15px 30px;
+  }
+}
+/* Card Styling */
+.offer-card{
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 2px solid #f59e0b;
+  position: relative;
+  transition: 0.4s ease;
+  cursor: pointer;
+}
+
+/* Hover Effect */
+.offer-card:hover{
+  transform: scale(1.03);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+/* Click Effect */
+.offer-card:active{
+  transform: scale(0.96);
+}
+    .offer-img{
+      height: 290px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .offer-img img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(55%);
+    }
+
+    .discount-badge{
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: linear-gradient(to right,#FF0000,#FF5A00);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 18px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .card-content{
+      padding: 30px;
+    }
+
+    .card-title{
+      font-size: 28px;
+      font-weight: 800;
+      color: #2b0d05;
+      margin-bottom: 10px;
+    }
+
+    .card-text{
+      font-size: 22px;
+      color: #4b5563;
+      margin-bottom: 35px;
+    }
+
+    .price-order{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .new-price{
+      font-size: 50px;
+      font-weight: 800;
+      color: #f59e0b;
+    }
+
+    .old-price{
+      font-size: 20px;
+      color: #9ca3af;
+      text-decoration: line-through;
+      margin-left: 10px;
+    }
+
+    .ord-btn{
+      background: linear-gradient(to right,#c81d25,#8b104e);
+      color: white;
+      border: none;
+      padding: 16px 35px;
+      border-radius: 18px;
+      font-size: 22px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .ord-btn:hover{
+      transform: scale(1.05);
+    }
+    .card-title{
+  color: black;
+  transition: 0.3s;
+}
+
+/* Card Hover par heading color */
+.offer-card:hover .card-title{
+  color: #ff2d2d;
+}
+
+/* Button Styling */
+.order-btn{
+  background: linear-gradient(to right,#ff7b00,#ff3c00);
+  color: white;
+  border: none;
+  padding: 16px 35px;
+  border-radius: 18px;
+  font-size: 22px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+/* Hover Effect */
+.order-btn:hover{
+  transform: scale(1.08);
+  box-shadow: 0 10px 25px rgba(200,29,37,0.4);
+}
+
+/* Click Effect */
+.order-btn:active{
+  transform: scale(0.95);
+}
+
+
+    @media(max-width:768px){
+
+      .card-title{
+        font-size: 22px;
+      }
+
+      .card-text{
+        font-size: 16px;
+      }
+
+      .new-price{
+        font-size: 38px;
+      }
+
+      .order-btn{
+        width: 100%;
+      }
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+      <div class="logo">
+        Shale-<span>PIZZAAsss</span>
+      </div>
+
+      <ul class="nav-links">
+         <li class="nav-item">
+          <a class="nav-link active" href="#">
+            Home
+          </a>
+        </li>
+
+         <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Menu
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Pizza</a></li>
+            <li><a class="dropdown-item" href="#">Garlic Breads</a></li>
+            <li><a class="dropdown-item" href="#">Pizza Sandwiches</a></li>
+             <li><a class="dropdown-item" href="#">Beverages</a></li>
+              <li><a class="dropdown-item" href="#">Deserts</a></li>
+
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            Menu Download
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            Store Location
+          </a>
+        </li>
+
+         <li class="nav-item">
+          <a class="nav-link" href="#">
+            Contact Us
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            Feedback
+          </a>
+        </li>
+
+         <li class="nav-item">
+          <a class="nav-link" href="#">
+            Franchise Info
+            </a>
+            </li>
+      </ul>
+
+      <a href="#" class="orde-btn">
+        Order Now
+      </a>
+
+    </nav>
+
+    <!-- HERO CONTENT -->
+
+    <div class="hero-content">
+
+      <div class="top-badge mt-4">
+        ⭐ Since 1960 - 1000+ Branches Worldwide
+      </div>
+
+      <!-- DISCOUNT -->
+
+    <div class="discount-card">
+
+  <h4>50%</h4>
+
+  <span class="off">OFF</span>
+
+  <span class="small-text">First Order</span>
+
+</div>
+      <!-- HEADING -->
+
+      <h1 class="mt-3">
+        <span class="white">Fresh & Delicious</span><br>
+        <span class="red">Pizza</span>
+        <span class="orange"> Since 1960</span>
+      </h1>
+
+      <p>
+        Experience the authentic taste of Italy with our handcrafted pizzas,
+        made with premium ingredients and baked to perfection.
+      </p>
+
+      <!-- BUTTONS -->
+
+      <div class="hero-buttons">
+
+        <a href="#" class="btn primary-btn">
+          Order Now   <i class="fa-solid fa-angle-right"></i>
+
+        </a>
+       
+        <a href="#" class="btn secondary-btn">
+          Explore Menu
+        </a>
+
+      </div>
+
+    </div>
+
+    <section class="weekend-section">
+
+    <div class="offer-badge">
+      ✨ Limited Time Offers
+    </div>
+
+    <h1 class="weekend-title">
+      Weekend Specials
+    </h1>
+
+    <p class="weekend-text">
+      Don't miss out on our exclusive weekend deals and combo offers!
+    </p>
+
+  </section>
+
+  <div class="container">
+  <div class="row g-4">
+
+  
+    <div class="col-lg-6">
+
+      <div class="offer-card">
+
+        <div class="offer-img">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop" alt="Pizza">
+
+          <div class="discount-badge">
+            ↘ 30% OFF
+          </div>
+        </div>
+
+        <div class="card-content">
+
+          <h2 class="card-title">
+            Weekend Family Feast
+          </h2>
+
+          <p class="card-text">
+            2 Large Pizzas + Garlic Bread + 2L Soda
+          </p>
+
+          <div class="price-order">
+
+            <div>
+              <span class="new-price">$39.99</span>
+              <span class="old-price">$55.99</span>
+            </div>
+
+            <button class="order-btn">
+              Order Now
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Card 2 -->
+    <div class="col-lg-6">
+
+      <div class="offer-card">
+
+        <div class="offer-img">
+          <img src="Garlic.jpg" alt="Pizza">
+
+          <div class="discount-badge">
+            ↘ 25% OFF
+          </div>
+        </div>
+
+        <div class="card-content">
+
+          <h2 class="card-title">
+            Saturday Special
+          </h2>
+
+          <p class="card-text">
+            Any Large Pizza + Free Dessert
+          </p>
+
+          <div class="price-order">
+
+            <div>
+              <span class="new-price">$19.99</span>
+              <span class="old-price">$26.99</span>
+            </div>
+
+            <button class="order-btn">
+              Order Now
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+     <div class="col-lg-6">
+
+      <div class="offer-card">
+
+        <div class="offer-img">
+          <img src="c:\Users\asp.APTECHNK1\Documents\eproject\snadwiches.png" alt="Pizza">
+
+          <div class="discount-badge">
+            ↘ 20% OFF
+          </div>
+        </div>
+
+        <div class="card-content">
+
+          <h2 class="card-title">
+           Party Special
+          </h2>
+
+          <p class="card-text">
+             Any Pizza Sandwiches + Free Ice Cake
+          </p>
+
+          <div class="price-order">
+
+            <div>
+              <span class="new-price">$14.99</span>
+              <span class="old-price">$19.99</span>
+            </div>
+
+            <button class="order-btn">
+              Order Now
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+     <div class="col-lg-6">
+
+      <div class="offer-card">
+
+        <div class="offer-img">
+          <img src="soda.jpg" alt="Pizza">
+
+          <div class="discount-badge">
+            ↘ 15% OFF
+          </div>
+        </div>
+
+        <div class="card-content">
+
+          <h2 class="card-title">
+            Best Family Feast
+          </h2>
+
+          <p class="card-text">
+            Any Garlic Breads + Free Coldrink
+          </p>
+
+          <div class="price-order">
+
+            <div>
+              <span class="new-price">$8.99</span>
+              <span class="old-price">$13.99</span>
+            </div>
+
+            <button class="order-btn">
+              Order Now
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+  </div>
+</div>
+
+
+
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+</html>
